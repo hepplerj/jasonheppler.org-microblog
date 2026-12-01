@@ -5033,6 +5033,65 @@ a.bf-pub:hover .bf-pub-title {
   filter: none;
 }
 
+/* ============================================================
+   BLUESTEM — experimental: Basalt chrome and fonts, a Quinn
+   Slobodian-style intro-only homepage, and a Sagebrush palette
+   (gray-green paper, deep sage ink). Overrides only; keep last.
+   ============================================================ */
+:root {
+  --flex-600: #3d6b4b;
+  --flex-400: #9cc5a6;
+}
+
+:root,
+:root[data-theme="light"] {
+  --ba-paper: #e4e8df;
+  --ba-paper-2: #d9dfd3;
+  --ba-ink: #26382c;
+  --ba-muted: #5b6b5f;
+  --ba-faint: #8a978d;
+  --ba-accent-deep: #22432d;
+  --ba-accent-2: #26382c;
+  --ba-hair: rgba(38, 56, 44, .16);
+  --ba-hair-strong: rgba(38, 56, 44, .45);
+  --ba-shadow: rgba(38, 56, 44, .14);
+  --ba-shadow-h: rgba(38, 56, 44, .24);
+  --ba-field: #eef1ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ba-paper: #1b231e;
+    --ba-paper-2: #151c18;
+    --ba-ink: #dde3d8;
+    --ba-muted: #a3b0a6;
+    --ba-faint: #77857b;
+    --ba-accent-deep: #c4e0cb;
+    --ba-accent-2: #dde3d8;
+    --ba-hair: rgba(221, 227, 216, .14);
+    --ba-hair-strong: rgba(221, 227, 216, .4);
+    --ba-field: #232d27;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ba-paper: #1b231e;
+  --ba-paper-2: #151c18;
+  --ba-ink: #dde3d8;
+  --ba-muted: #a3b0a6;
+  --ba-faint: #77857b;
+  --ba-accent-deep: #c4e0cb;
+  --ba-accent-2: #dde3d8;
+  --ba-hair: rgba(221, 227, 216, .14);
+  --ba-hair-strong: rgba(221, 227, 216, .4);
+  --ba-field: #232d27;
+}
+
+body.bf {
+  background: var(--ba-paper);
+  color: var(--ba-ink);
+}
+
 /* ========================================================================== */
 /* Micro.blog additions. Everything above is a verbatim copy of               */
 /* themes/basalt/assets/stylesheets/basalt.css from jasonheppler.org.          */
