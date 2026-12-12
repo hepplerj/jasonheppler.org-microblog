@@ -1,10 +1,4 @@
 {{ define "main" }}
-{{/* A page whose URL matches a book in pub-books-data.html gets the book layout. */}}
-{{ $book := false }}
-{{ range partial "pub-books-data.html" . }}{{ if eq .page $.RelPermalink }}{{ $book = . }}{{ end }}{{ end }}
-{{ if $book }}
-{{ partial "book-page.html" (dict "book" $book "content" .Content) }}
-{{ else }}
 <article class="lm-article h-entry">
   <header class="lm-article-head">
     <h1 class="lm-article-title p-name">{{ .Title }}</h1>
@@ -13,5 +7,4 @@
     {{ .Content }}
   </div>
 </article>
-{{ end }}
 {{ end }}
