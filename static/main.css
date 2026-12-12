@@ -907,6 +907,7 @@ a {
 
 .lm-pub-card-info .lm-more {
   margin-top: 12px;
+  align-self: flex-start;
 }
 
 .lm-pub-list {
@@ -5299,7 +5300,7 @@ summary:focus-visible {
   margin-left: 50%;
   transform: translateX(-50%);
 }
-.lm-prose .ba-dh-card a,
+.lm-prose .ba-dh-card a, .lm-prose .lm-pub-card a, .lm-prose .lm-pub-tabs a,
 .lm-prose .ba-gg a {
   border-bottom: 0;
   background-image: none;
