@@ -1,3 +1,7 @@
+{{/* Digital History projects. Edit the YAML between the backticks.
+     Kept in layouts/ because micro.blog only merges a theme's layouts into the
+     build: data/ and static/ files can't be read by templates there. */}}
+{{ return (transform.Unmarshal `
 # Digital & Public History projects — displayed on the /research/ page
 # image: thumbnail in static/assets/images/ (portfolio_*.webp)
 
@@ -160,3 +164,4 @@
   desc: "Exploring how the media covered the Trail of Broken Treaties."
   url: "http://framingredpower.org"
   image: "portfolio_frp.webp"
+`) }}
