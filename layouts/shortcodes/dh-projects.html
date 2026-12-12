@@ -1,5 +1,6 @@
 {{/* Digital History project listing. Use in a micro.blog page as {{< dh-projects >}}.
-     Data: data/dh_projects.yaml. Images: static/assets/images/.
+     Data: static/data/dh_projects.yaml, read with os.ReadFile because micro.blog
+     doesn't load a theme's data/ folder into .Site.Data. Images: static/assets/images/.
      Ported from jasonheppler.org themes/bluestem/layouts/_default/digital-history.html. */}}
 <section class="ba-gg bf-bleed ba-dh-feature">
   <div class="ba-gg-inner ba-gg-split">
@@ -24,8 +25,15 @@
   </div>
 </section>
 
+{{- $file := "static/data/dh_projects.yaml" -}}
+{{- if not (fileExists $file) -}}
+  {{- $names := slice -}}
+  {{- range readDir "." }}{{ $names = $names | append .Name }}{{ end -}}
+  {{- errorf "dh-projects: %s not found; site root has %v" $file $names -}}
+{{- end -}}
+{{- $projects := os.ReadFile $file | transform.Unmarshal -}}
 <div class="ba-dh-grid">
-  {{ range where .Site.Data.dh_projects "title" "ne" "Westward" }}
+  {{ range where $projects "title" "ne" "Westward" }}
   {{ $p := . }}
   <article class="ba-dh-card">
     {{ with $p.image }}
