@@ -149,9 +149,8 @@ a {
   }
 }
 
-/* Theme switcher (+ seasonal snow toggle) */
-.lm-theme,
-.lm-snow {
+/* Theme switcher */
+.lm-theme {
   appearance: none;
   background: none;
   border: none;
@@ -165,8 +164,7 @@ a {
   transition: color 0.15s ease;
 }
 
-.lm-theme:hover,
-.lm-snow:hover {
+.lm-theme:hover {
   color: var(--pine);
 }
 
@@ -174,19 +172,6 @@ a {
   width: 18px;
   height: 18px;
   display: none;
-}
-
-.lm-snow svg {
-  width: 18px;
-  height: 18px;
-}
-
-.lm-snow[hidden] {
-  display: none;
-}
-
-.lm-snow[aria-pressed="false"] {
-  opacity: .4;
 }
 
 :root[data-mode="light"] .lm-ic-light,
@@ -907,7 +892,6 @@ a {
 
 .lm-pub-card-info .lm-more {
   margin-top: 12px;
-  align-self: flex-start;
 }
 
 .lm-pub-list {
@@ -1510,11 +1494,10 @@ a {
 }
 
 .lm-mb-tags {
-  font-size: 14px;
+  font-size: 12px;
   color: var(--muted);
   margin: 16px 0 0;
   padding-top: 14px;
-  border-top: 1px solid var(--hair);
 }
 
 .lm-mb-tags a {
@@ -1945,11 +1928,6 @@ a {
   font-size: 13px;
   line-height: 1.7;
   color: var(--muted);
-}
-
-/* Goldmark opens footnotes with an <hr>; the border-top above already draws the rule */
-.lm-prose .footnotes > hr {
-  display: none;
 }
 
 .lm-prose .footnotes ol {
@@ -4818,6 +4796,7 @@ a.ba-index-item .ba-index-date {
 }
 
 @media (max-width: 720px) {
+
   .ba-gg-split,
   .ba-gg-split--flip {
     flex-direction: column;
@@ -5113,66 +5092,9 @@ body.bf {
   color: var(--ba-ink);
 }
 
-/* Links in the intro read as underlined ink */
-.qs-intro a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.qs-intro a:hover {
-  color: var(--ba-accent);
-}
-
-/* ---- Homepage: first-person letter, one reading column ---- */
-.qs-intro {
-  max-width: 700px;
-  margin: 64px auto 24px;
-  padding: 0 24px;
-  font-size: 19px;
-  line-height: 1.6;
-}
-
-.qs-intro-text p {
-  margin: 0 0 18px;
-}
-
-.qs-intro-text ul {
-  margin: 0 0 18px;
-  padding-left: 1.2em;
-}
-
-.qs-intro-text li {
-  margin: 4px 0;
-}
-
-.qs-intro-text hr {
-  border: 0;
-  border-top: 1px solid var(--ba-hair);
-  margin: 32px 0;
-}
-
-.qs-intro-text .lm-social {
-  padding-top: 0;
-}
-
-@media (max-width: 720px) {
-  .qs-intro {
-    margin-top: 32px;
-    padding: 0 16px;
-  }
-}
-
-/* ---- Digital History: featured project band above the list ---- */
-.ba-dh-feature {
-  margin-top: 48px;
-  margin-bottom: 64px;
-}
-
 /* ========================================================================== */
 /* Micro.blog additions. Everything above is a verbatim copy of               */
-/* themes/bluestem/assets/stylesheets/bluestem.css from jasonheppler.org.      */
+/* themes/basalt/assets/stylesheets/basalt.css from jasonheppler.org.          */
 /* ========================================================================== */
 a:focus-visible,
 button:focus-visible,
@@ -5291,18 +5213,4 @@ summary:focus-visible {
 
 .lm-mb-post:last-child {
   border-bottom: 0;
-}
-
-/* Digital History shortcode ({{< dh-projects >}}) inside a page's prose column:
-   widen the grid to match the main site and drop prose link underlines. */
-.lm-prose .ba-dh-grid {
-  width: min(952px, calc(100vw - 32px));
-  margin-left: 50%;
-  transform: translateX(-50%);
-}
-.lm-prose .ba-dh-card a, .lm-prose .lm-pub-card a, .lm-prose .lm-pub-tabs a,
-.lm-prose .ba-gg a {
-  border-bottom: 0;
-  background-image: none;
-  text-decoration: none;
 }
