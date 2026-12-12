@@ -1,0 +1,17 @@
+{{/* Jump links to the page's level-two headings. Use as {{< toc >}} anywhere in a page body.
+     Built in the browser: Hugo hasn't collected a page's headings yet when its own shortcodes run. */}}
+<nav class="lm-pub-tabs lm-toc" aria-label="On this page"></nav>
+<script>
+(function () {
+  var nav = document.currentScript.previousElementSibling;
+  document.addEventListener('DOMContentLoaded', function () {
+    (nav.closest('.lm-prose') || document).querySelectorAll('h2[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      nav.appendChild(a);
+    });
+    if (!nav.children.length) nav.remove();
+  });
+})();
+</script>

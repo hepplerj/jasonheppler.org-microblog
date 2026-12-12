@@ -6,7 +6,7 @@
 <body class="bf bf-inner">
   <a class="lm-skip-link" href="#main-content">Skip to content</a>
   {{ partial "header.html" . }}
-  <main class="sb-main{{ if hasPrefix .RelPermalink "/publications/" }} sb-wide{{ end }}" id="main-content">
+  <main class="{{ if .IsHome }}ba-home{{ else }}sb-main{{ if hasPrefix .RelPermalink "/publications/" }} sb-wide{{ end }}{{ end }}" id="main-content">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
