@@ -17,11 +17,21 @@
       <line x1="3" y1="18" x2="21" y2="18"/>
     </svg>
   </button>
-  <nav class="bf-nav" id="lmNav">
-    {{ range .Site.Menus.main }}
-    <a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} class="bf-nav-active"{{ end }}>{{ .Name }}</a>
-    {{ end }}
-    <a href="https://jasonheppler.org/">Back home</a>
+  <nav class="bf-nav ba-nav-cols" id="lmNav">
+    {{- $u := .RelPermalink }}
+    <div class="ba-nav-col">
+      <a href="/archive/"{{ if eq $u "/archive/" }} class="bf-nav-active"{{ end }}>Writing</a>
+      <a href="https://updates.jasonheppler.org">Micro.blog</a>
+    </div>
+    <div class="ba-nav-col">
+      <a href="/research/"{{ if or (hasPrefix $u "/research/") (hasPrefix $u "/projects/") }} class="bf-nav-active"{{ end }}>Digital History</a>
+      <a href="/publications/"{{ if hasPrefix $u "/publications/" }} class="bf-nav-active"{{ end }}>Publications</a>
+    </div>
+    <div class="ba-nav-col">
+      <a href="/about/"{{ if eq $u "/about/" }} class="bf-nav-active"{{ end }}>About</a>
+      <a href="/books/"{{ if hasPrefix $u "/books/" }} class="bf-nav-active"{{ end }}>Bookshelf</a>
+    </div>
+    <div class="ba-nav-col">
     <button class="lm-theme" type="button" aria-label="Switch color theme (auto, light, dark)" title="Theme">
       <svg class="lm-ic-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
@@ -35,5 +45,6 @@
         <path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/>
       </svg>
     </button>
+    </div>
   </nav>
 </header>
