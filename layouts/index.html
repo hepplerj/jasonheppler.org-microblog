@@ -1,7 +1,62 @@
+{{/* Homepage: the first-person letter from jasonheppler.org (themes/bluestem/layouts/index.html).
+     Posts live at /archive/ ("Writing"); the essays list is copied in because themes can't read data files. */}}
 {{ define "main" }}
-{{ $paginator := .Paginate (where .Site.RegularPages "Type" "post") 10 }}
-<div class="lm-mb-list h-feed">
-  {{ range $paginator.Pages }}{{ partial "post-card.html" . }}{{ end }}
-</div>
-{{ partial "pager.html" $paginator }}
+<section class="qs-intro">
+  <div class="qs-intro-text">
+    <p><strong>Hello. My name is <a href="/about/">Jason Heppler</a></strong>. I am a historian of the twentieth-century North American West, Great Plains, and Canadian Prairies. I am the senior developer-scholar at the <a href="https://rrchnm.org">Roy Rosenzweig Center for History and New Media</a> and <a href="https://historyarthistory.gmu.edu/people/jheppler">Adjunct Professor of History</a> at George Mason University, and an Affiliate Fellow at the <a href="https://plains.unl.edu">Center for Great Plains Studies</a> at the University of Nebraska-Lincoln. I split my time between Nebraska and Virginia.</p>
+
+    <p>Because we live in an era of climate emergency, most of my work is concerned with land, water, and energy, and the history tied up within these: who controlled access to them, how they were owned and used, what stories we tell about places, and how the landscape is a record of history and power.</p>
+
+    <p><strong>My most recent book</strong> is <a href="/publications/silicon-valley/"><em>Silicon Valley and the Environmental Inequalities of High-Tech Urbanism</em></a>, which the <em>LA Review of Books</em> called &ldquo;a subversive view of Silicon Valley&rsquo;s history.&rdquo; I also co-edited <a href="/publications/digital-community-engagement/"><em>Digital Community Engagement: Partnering Communities with the Academy</em></a>, winner of the National Council on Public History&rsquo;s 2021 book award.</p>
+
+    <p>I have several large writing projects under way, in order of the attention they are currently receiving:</p>
+
+    <ul>
+      <li>a new regional history of the Sagebrush Rebellion, with a digital companion at <a href="https://governingground.org">Governing Ground</a></li>
+      <li>a biography of the Murie brothers</li>
+      <li>a new biography of Wallace Stegner</li>
+      <li>an environmental history of the Platte River</li>
+    </ul>
+
+    <p>You can also find the <a href="/courses/">courses I&rsquo;ve taught</a> and my <a href="https://jasonheppler.org/files/jah-cv.pdf">full CV</a>.</p>
+
+    <hr>
+
+    <p>Here are a few essays I&rsquo;ve written:</p>
+
+    <ul>
+      <li><a href="https://www.inquirer.com/politics/philadelphia/data-centers-high-tech-activism-organizing-business-20260828.html">&ldquo;The 1960s blueprint for fighting against data centers&rdquo;</a> in <em>Philadelphia Inquirer</em></li>
+      <li><a href="https://www.historians.org/research-and-publications/perspectives-on-history/november-2023/spoiled-fruits-environmental-inequality-in-silicon-valley">&ldquo;Spoiled Fruits: Environmental Inequality in Silicon Valley&rdquo;</a> in <em>AHA Perspectives</em></li>
+      <li><a href="https://ncph.org/history-at-work/digital-community-engagement-in-a-pandemic/">&ldquo;Digital Community Engagement in a Pandemic&rdquo;</a> in <em>History@Work, NCPH</em></li>
+      <li><a href="https://www.washingtonpost.com/outlook/2019/04/26/how-silicon-valley-provides-blueprint-cleaning-up-our-drinking-water/">&ldquo;How Silicon Valley Provides the Blueprint for Cleaning Up Our Drinking Water&rdquo;</a> in <em>The Washington Post</em></li>
+      <li><a href="http://parameters.ssrc.org/2018/03/advocacy-training-and-awareness-through-endangered-data-week/">&ldquo;Advocacy, Training, and Awareness Through Endangered Data Week&rdquo;</a> in <em>Parameters (SSRC)</em></li>
+      <li><a href="https://theconversation.com/how-silicon-valley-industry-polluted-the-sylvan-california-dream-85810">&ldquo;How Silicon Valley Industry Polluted the Sylvan California Dream&rdquo;</a> in <em>The Conversation</em></li>
+    </ul>
+
+    <p>The rest of my writing is listed <a href="/publications/">here</a>.</p>
+
+    <hr>
+
+    <p>I spend most of my time on the indie web, but there are a few other places you can find me:</p>
+    <div class="lm-social ba-bio-social">
+      <a class="lm-email-link" href="#" data-name="jason" data-domain="jasonheppler.org">Email</a>
+      <a href="https://bsky.app/profile/jasonheppler.org">Bluesky</a>
+      <a href="https://updates.jasonheppler.org">micro.blog</a>
+      <a href="https://hcommons.social/@jaheppler" rel="me">Mastodon</a>
+      <a href="https://github.com/hepplerj">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=X2hGnS4AAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://profile.hcommons.org/members/hepplerj/">Knowledge Commons</a>
+      <a href="https://orcid.org/0000-0003-4158-6186">ORCID</a>
+      <a href="https://www.zotero.org/hepplerj/">Zotero</a>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('.lm-email-link').forEach(function (el) {
+  el.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.location.href = 'mailto:' + el.dataset.name + '@' + el.dataset.domain;
+  });
+});
+</script>
 {{ end }}
