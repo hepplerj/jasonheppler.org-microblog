@@ -1,25 +1,8 @@
 <script>
-// Compact navigation menu.
-(function () {
-  var toggle = document.querySelector('.lm-nav-toggle');
-  var nav = document.getElementById('lmNav');
-  if (!toggle || !nav) return;
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('lm-nav-open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.addEventListener('click', function (event) {
-    if (!nav.classList.contains('lm-nav-open')) return;
-    if (nav.contains(event.target) || toggle.contains(event.target)) return;
-    nav.classList.remove('lm-nav-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  });
-})();
-
-// Theme switcher: cycle auto -> light -> dark and persist.
+// Theme switcher: cycle auto -> light -> dark and persist (head.html applies it before paint).
 (function () {
   var root = document.documentElement;
-  var btn = document.querySelector('.lm-theme');
+  var btn = document.querySelector('.sg-theme');
   if (!btn) return;
   var order = ['auto', 'light', 'dark'];
   btn.addEventListener('click', function () {
@@ -28,6 +11,7 @@
     root.setAttribute('data-mode', next);
     if (next === 'auto') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', next);
+    btn.title = 'Theme: ' + next;
     try { localStorage.setItem('lm-theme-mode', next); } catch (e) {}
   });
 })();

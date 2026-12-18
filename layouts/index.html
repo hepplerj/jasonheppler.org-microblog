@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $paginator := .Paginate (where .Site.RegularPages "Type" "post") 10 }}
-<div class="lm-mb-list h-feed">
+<div class="sg-stream h-feed">
   {{ range $paginator.Pages }}{{ partial "post-card.html" . }}{{ end }}
 </div>
 {{ partial "pager.html" $paginator }}

@@ -14,7 +14,7 @@
   plausible.init()
 </script>
 
-<!-- Flash-free theme (light / dark / auto) -->
+<!-- Flash-free theme (light / dark / auto) and colophon ink -->
 <script>
   (function () {
     var mode = localStorage.getItem('lm-theme-mode') || 'auto';
@@ -25,3 +25,10 @@
     if (accent) root.setAttribute('data-accent', accent);
   })();
 </script>
+
+{{/* Speed: prerender same-site pages on hover/pointerdown (Chromium; others ignore it) */}}
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.{xml,json,pdf,md}"}}]},"eagerness":"moderate"}]}
+</script>
+
+{{ partial "season.html" . }}
