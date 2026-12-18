@@ -3,10 +3,10 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body class="bf bf-inner">
-  <a class="lm-skip-link" href="#main-content">Skip to content</a>
+<body class="sg">
+  <a class="sg-skip" href="#main-content">Skip to content</a>
   {{ partial "header.html" . }}
-  <main class="sb-main" id="main-content">
+  <main class="sg-main" id="main-content">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
